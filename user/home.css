@@ -1,0 +1,351 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f6f7fb;
+    color: #222;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    height: 70px;
+    background: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 50px;
+
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: #2563eb;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    font-size: 13px;
+}
+
+.logout-btn {
+    text-decoration: none;
+    background: #2563eb;
+    color: white;
+
+    padding: 9px 15px;
+    border-radius: 5px;
+}
+
+.logout-btn:hover {
+    background: #1d4ed8;
+}
+
+
+/* HERO */
+
+.hero {
+    min-height: 330px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background: #eef3ff;
+}
+
+.hero-content h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.shop-btn {
+    display: inline-block;
+
+    background: #2563eb;
+    color: white;
+
+    text-decoration: none;
+
+    padding: 12px 24px;
+    border-radius: 5px;
+
+    font-size: 14px;
+}
+
+.shop-btn:hover {
+    background: #1d4ed8;
+}
+
+
+/* BOOK SECTION */
+
+.books-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 24px;
+}
+
+.section-heading a {
+    text-decoration: none;
+    color: #2563eb;
+    font-size: 13px;
+}
+
+
+/* BOOK GRID */
+
+.book-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+
+/* BOOK CARD */
+
+.book-card {
+    background: white;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    border: 1px solid #eee;
+
+    transition: 0.2s;
+}
+
+.book-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+
+/* BOOK IMAGE */
+
+.book-image {
+    height: 180px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f1f3f8;
+
+    font-size: 55px;
+}
+
+
+/* BOOK INFO */
+
+.book-info {
+    padding: 18px;
+}
+
+.category {
+    display: inline-block;
+
+    font-size: 11px;
+
+    background: #eef3ff;
+
+    color: #2563eb;
+
+    padding: 5px 8px;
+
+    border-radius: 4px;
+
+    margin-bottom: 10px;
+}
+
+.book-info h3 {
+    font-size: 17px;
+
+    margin-bottom: 7px;
+}
+
+.author {
+    color: #777;
+
+    font-size: 12px;
+
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #666;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    min-height: 36px;
+
+    margin-bottom: 15px;
+}
+
+
+/* PRICE */
+
+.book-bottom {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.book-bottom strong {
+    font-size: 15px;
+}
+
+.available {
+    font-size: 10px;
+
+    background: #d4edda;
+
+    color: #155724;
+
+    padding: 5px 7px;
+
+    border-radius: 4px;
+}
+
+.out-stock {
+    font-size: 10px;
+
+    background: #f8d7da;
+
+    color: #721c24;
+
+    padding: 5px 7px;
+
+    border-radius: 4px;
+}
+
+
+/* NO BOOKS */
+
+.no-books {
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    color: #777;
+
+    padding: 40px;
+}
+
+
+/* FOOTER */
+
+footer {
+    margin-top: 60px;
+
+    background: white;
+
+    border-top: 1px solid #e5e5e5;
+
+    text-align: center;
+
+    padding: 20px;
+
+    color: #777;
+
+    font-size: 12px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+    .book-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .navbar {
+        padding: 0 25px;
+    }
+}
+
+
+@media (max-width: 750px) {
+
+    .navbar {
+        height: auto;
+
+        padding: 18px;
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .book-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 28px;
+    }
+}
