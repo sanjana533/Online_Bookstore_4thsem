@@ -1,0 +1,668 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+    color: #333;
+}
+
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 230px;
+    height: 100vh;
+    background: #202b3f;
+    color: white;
+    z-index: 1000;
+}
+
+.brand {
+    height: 80px;
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #344057;
+}
+
+.book-icon {
+    font-size: 28px;
+}
+
+.brand h2 {
+    font-size: 19px;
+    color: white;
+    margin-bottom: 4px;
+}
+
+.brand span {
+    font-size: 12px;
+    color: #ddd;
+}
+
+
+/* SIDEBAR MENU */
+
+.menu {
+    list-style: none;
+    padding: 15px 10px;
+}
+
+.menu li {
+    margin-bottom: 4px;
+}
+
+.menu li a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 14px;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.menu li a span {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.menu li a:hover {
+    background: #343fdb;
+}
+
+.menu li.active a {
+    background: #3d3cc7;
+}
+
+
+/* LOGOUT */
+
+.logout {
+    position: absolute;
+    bottom: 20px;
+    left: 10px;
+    right: 10px;
+}
+
+.logout a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 14px;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.logout a:hover {
+    background: #343fdb;
+}
+
+
+/* ================= MAIN CONTENT ================= */
+
+.main-content {
+    margin-left: 230px;
+    min-height: 100vh;
+}
+
+
+/* ================= TOPBAR ================= */
+
+.topbar {
+    height: 65px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    border-bottom: 1px solid #eee;
+}
+
+.menu-button {
+    font-size: 20px;
+    cursor: pointer;
+    color: #333;
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.notification {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e9edff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ================= PAGE HEADING ================= */
+
+.page-heading {
+    padding: 25px 30px 20px;
+    background: #f5f6fa;
+}
+
+.page-heading h1 {
+    font-size: 28px;
+    color: #222;
+    margin-bottom: 5px;
+}
+
+.page-heading p {
+    font-size: 14px;
+    color: #777;
+}
+
+
+/* ================= DASHBOARD CARDS ================= */
+
+.dashboard-cards {
+    padding: 0 30px 30px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+
+/* Both card types */
+
+.dashboard-card,
+.card {
+    min-height: 110px;
+    background: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: 0.2s;
+}
+
+.dashboard-card:hover,
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+
+/* CARD ICON */
+
+.card-icon {
+    width: 50px;
+    height: 50px;
+    background: #e9edff;
+    border-radius: 6px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 26px;
+    flex-shrink: 0;
+}
+
+
+/* Different icon backgrounds */
+
+.card-icon.categories {
+    background: #fff0d9;
+}
+
+.card-icon.orders {
+    background: #f2e6ff;
+}
+
+.card-icon.users {
+    background: #dff5e5;
+}
+
+
+/* CARD TEXT */
+
+.dashboard-card h3,
+.card h3 {
+    font-size: 16px;
+    color: #222;
+    margin-bottom: 5px;
+}
+
+.dashboard-card p,
+.card p {
+    font-size: 12px;
+    color: #888;
+}
+
+
+/* ================= LOWER SECTION ================= */
+
+.lower-section {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+    padding: 0 30px 25px;
+}
+
+
+/* ================= RECENT ORDERS ================= */
+
+.recent-orders {
+    background: white;
+    border-radius: 5px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.section-title h2 {
+    font-size: 17px;
+    color: #222;
+}
+
+.section-title a {
+    color: #3c3c9f;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.section-title a:hover {
+    text-decoration: underline;
+}
+
+
+/* ORDERS TABLE */
+
+.recent-orders table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.recent-orders th {
+    text-align: left;
+    padding: 11px 8px;
+    background: #f7f7f7;
+    color: #555;
+    font-size: 11px;
+}
+
+.recent-orders td {
+    padding: 13px 8px;
+    border-bottom: 1px solid #eee;
+    font-size: 12px;
+}
+
+.empty {
+    text-align: center;
+    color: #888;
+    padding: 30px !important;
+}
+
+
+/* ================= SALES OVERVIEW ================= */
+
+.sales-overview {
+    background: white;
+    border-radius: 5px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.sales-overview .section-title select {
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 11px;
+    background: white;
+}
+
+
+/* CHART */
+
+.chart-placeholder {
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 12px;
+}
+
+.chart-line {
+    width: 90%;
+    height: 130px;
+    margin-bottom: 15px;
+
+    border-bottom: 2px solid #3c3c9f;
+    border-left: 2px solid #ddd;
+
+    position: relative;
+}
+
+
+/* Simple chart effect */
+
+.chart-line::after {
+    content: "";
+    position: absolute;
+
+    left: 5%;
+    bottom: 20px;
+
+    width: 85%;
+    height: 70px;
+
+    border-top: 3px solid #5d8ee8;
+
+    transform: skewY(-8deg);
+}
+
+
+/* ================= ADMIN ACCOUNT ================= */
+
+.admin-account {
+    margin: 0 30px 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.admin-account h2 {
+    font-size: 17px;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.admin-account p {
+    font-size: 13px;
+    color: #777;
+}
+
+.admin-account strong {
+    color: #333;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1100px) {
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lower-section {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        width: 70px;
+    }
+
+    .brand div:last-child {
+        display: none;
+    }
+
+    .menu li a {
+        justify-content: center;
+    }
+
+    .menu li a span {
+        margin: 0;
+    }
+
+    .menu li a {
+        font-size: 0;
+    }
+
+    .menu li a span {
+        font-size: 18px;
+    }
+
+    .logout a {
+        justify-content: center;
+        font-size: 0;
+    }
+
+    .logout a span {
+        font-size: 18px;
+    }
+
+    .main-content {
+        margin-left: 70px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+        padding: 0 15px 20px;
+    }
+
+    .page-heading {
+        padding: 20px 15px;
+    }
+
+    .lower-section {
+        padding: 0 15px 20px;
+    }
+
+    .admin-account {
+        margin: 0 15px 20px;
+    }
+
+}
+
+
+.order-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.order-status.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.order-status.processing {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.order-status.completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.order-status.cancelled {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/*revenue ko lagi */
+.card-icon.revenue {
+    background: #e0f7e9;
+}
+/* Complaints Card */
+
+.card-icon.complaints {
+    background: #f3e5f5;
+    color: #8e24aa;
+}
+
+/* ================= NOTIFICATION ================= */
+
+.notification-wrapper {
+    position: relative;
+}
+
+.notification {
+    position: relative;
+    border: none;
+    background: #f3f5f9;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #e63946;
+    color: white;
+    font-size: 11px;
+    min-width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-dropdown {
+    display: none;
+    position: absolute;
+    top: 52px;
+    right: 0;
+    width: 350px;
+    max-height: 430px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.notification-dropdown.show {
+    display: block;
+}
+
+.notification-header {
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.notification-header h3 {
+    margin: 0;
+    font-size: 17px;
+    color: #202b3f;
+}
+
+.notification-header span {
+    font-size: 12px;
+    color: #3157a4;
+}
+
+.notification-list {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    display: flex;
+    gap: 12px;
+    padding: 15px;
+    text-decoration: none;
+    color: #333;
+    border-bottom: 1px solid #eee;
+}
+
+.notification-item:hover {
+    background: #f5f7fb;
+}
+
+.notification-item.unread {
+    background: #eef4ff;
+}
+
+.notification-icon {
+    font-size: 20px;
+}
+
+.notification-details {
+    flex: 1;
+}
+
+.notification-details h4 {
+    margin: 0 0 5px;
+    font-size: 14px;
+}
+
+.notification-details p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    color: #666;
+    line-height: 1.5;
+}
+
+.notification-details small {
+    color: #999;
+    font-size: 11px;
+}
+
+.no-notifications {
+    padding: 25px;
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+}
+
+@media (max-width: 500px) {
+    .notification-dropdown {
+        width: 290px;
+        right: -60px;
+    }
+}
