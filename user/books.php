@@ -8,6 +8,8 @@ if (!isset($_SESSION["user_id"])) {
 
 include("../config/db.php");
 
+require_once __DIR__ . "/cart_count.php";
+
 // =====================================
 // SEARCH, CATEGORY AND SORT VARIABLES
 // =====================================
@@ -124,6 +126,23 @@ if (!empty($params)) {
 $stmt->execute();
 
 $books = $stmt->get_result();
+
+// CSRF token for the Add to Cart forms
+if (empty($_SESSION["csrf_token"])) {
+    $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
+}
+
+// Flash message from cart actions
+$cart_message = $_SESSION["cart_message"] ?? "";
+$cart_message_type = $_SESSION["cart_message_type"] ?? "success";
+unset($_SESSION["cart_message"], $_SESSION["cart_message_type"]);
+
+// Return to the current search/filter after adding a book
+$return_to = "books.php?" . http_build_query([
+    "search" => $search,
+    "category" => $category,
+    "sort" => $sort
+]);
 
 ?>
 
@@ -402,6 +421,34 @@ $books = $stmt->get_result();
     color: #6b7280;
     cursor: not-allowed;
 }
+.book-actions .add-to-cart-form {
+    flex: 1;
+    display: flex;
+    margin: 0;
+}
+
+.book-actions .add-to-cart-form .add-to-cart-btn {
+    width: 100%;
+}
+
+.cart-message {
+    margin-bottom: 18px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.cart-message.success {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+}
+
+.cart-message.error {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
     </style>
 
 </head>
@@ -429,7 +476,7 @@ $books = $stmt->get_result();
 
 <a href="my_complaints.php">Complaints</a>
 
-        <a href="cart.php">Cart</a>
+        <?php render_cart_link(); ?>
 
         <a href="profile.php">Profile</a>
 
@@ -581,6 +628,12 @@ $books = $stmt->get_result();
 
 <section class="books-section">
 
+    <?php if ($cart_message !== "") { ?>
+        <p class="cart-message <?php echo $cart_message_type === "error" ? "error" : "success"; ?>">
+            <?php echo htmlspecialchars($cart_message); ?>
+        </p>
+    <?php } ?>
+
 
     <!-- BOOK COUNT -->
 
@@ -731,12 +784,23 @@ $books = $stmt->get_result();
     <!-- ADD TO CART -->
     <?php if ((int)$book["stock"] > 0) { ?>
 
-        <a
-            href="cart.php?action=add&id=<?php echo (int)$book["id"]; ?>"
-            class="add-to-cart-btn"
-        >
-            Add to Cart
-        </a>
+        <form method="POST" action="cart.php" class="add-to-cart-form">
+            <input type="hidden" name="action" value="add">
+            <input type="hidden" name="id" value="<?php echo (int)$book["id"]; ?>">
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="<?php echo htmlspecialchars($_SESSION["csrf_token"]); ?>"
+            >
+            <input
+                type="hidden"
+                name="return_to"
+                value="<?php echo htmlspecialchars($return_to); ?>"
+            >
+            <button type="submit" class="add-to-cart-btn">
+                Add to Cart
+            </button>
+        </form>
 
     <?php } else { ?>
 

@@ -8,6 +8,8 @@ if (!isset($_SESSION["user_id"])) {
 
 include("../config/db.php");
 
+require_once __DIR__ . "/cart_count.php";
+
 // Get only available books from database
 $books = $conn->query("
     SELECT id, title, author, category, price, stock, description, image
@@ -104,7 +106,7 @@ $books = $conn->query("
 <a href="my_complaints.php">Complaints</a>
 
         
-<a href="cart.php">Cart</a>
+<?php render_cart_link(); ?>
 
         <a href="profile.php">Profile</a>
 

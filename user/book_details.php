@@ -8,6 +8,8 @@ if (!isset($_SESSION["user_id"])) {
 
 include("../config/db.php");
 
+require_once __DIR__ . "/cart_count.php";
+
 if (!isset($_GET["id"]) || !is_numeric($_GET["id"])) {
     header("Location: books.php");
     exit();
@@ -34,6 +36,16 @@ if ($result->num_rows == 0) {
 $book = $result->fetch_assoc();
 
 $stmt->close();
+
+// CSRF token for the Add to Cart form
+if (empty($_SESSION["csrf_token"])) {
+    $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
+}
+
+// Flash message from cart actions
+$cart_message = $_SESSION["cart_message"] ?? "";
+$cart_message_type = $_SESSION["cart_message_type"] ?? "success";
+unset($_SESSION["cart_message"], $_SESSION["cart_message_type"]);
 ?>
 
 <!DOCTYPE html>
@@ -61,6 +73,9 @@ $stmt->close();
 
         /* Navbar */
         .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
             background: #222;
             padding: 15px 40px;
             display: flex;
@@ -210,6 +225,54 @@ $stmt->close();
             background: #ccc;
         }
 
+        /* Add to Cart button */
+        .add-to-cart-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 22px;
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .add-to-cart-btn.disabled {
+            background: #d1d5db;
+            color: #6b7280;
+            cursor: not-allowed;
+        }
+
+        .add-to-cart-form {
+            margin: 0;
+        }
+
+        /* Cart messages */
+        .cart-message {
+            margin-bottom: 20px;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .cart-message.success {
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #86efac;
+        }
+
+        .cart-message.error {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+        }
+
         /* Footer */
         footer {
             text-align: center;
@@ -266,7 +329,7 @@ $stmt->close();
 
         <a href="orders.php">My Orders</a>
 
-        <a href="cart.php">🛒 Cart</a>
+        <?php render_cart_link(); ?>
 
         <span class="user-name">
             Welcome, <?php echo htmlspecialchars($_SESSION["user_name"]); ?>
@@ -281,6 +344,12 @@ $stmt->close();
 
 <!-- Book Details -->
 <div class="container">
+
+    <?php if ($cart_message !== "") { ?>
+        <p class="cart-message <?php echo $cart_message_type === "error" ? "error" : "success"; ?>">
+            <?php echo htmlspecialchars($cart_message); ?>
+        </p>
+    <?php } ?>
 
     <div class="book-details">
 
@@ -368,26 +437,37 @@ $stmt->close();
 
 
             <!-- Add to Cart -->
-           <?php if ((int)$book["stock"] > 0) { ?>
+            <?php if ((int)$book["stock"] > 0) { ?>
 
-    <a
-        href="cart.php?add=<?php echo (int)$book["id"]; ?>"
-        class="add-to-cart-btn"
-    >
-        🛒 Add to Cart
-    </a>
+                <form method="POST" action="cart.php" class="add-to-cart-form">
+                    <input type="hidden" name="action" value="add">
+                    <input type="hidden" name="id" value="<?php echo (int)$book["id"]; ?>">
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="<?php echo htmlspecialchars($_SESSION["csrf_token"]); ?>"
+                    >
+                    <input
+                        type="hidden"
+                        name="return_to"
+                        value="book_details.php?id=<?php echo (int)$book["id"]; ?>"
+                    >
+                    <button type="submit" class="add-to-cart-btn">
+                        🛒 Add to Cart
+                    </button>
+                </form>
 
-<?php } else { ?>
+            <?php } else { ?>
 
-    <button
-        type="button"
-        class="add-to-cart-btn disabled"
-        disabled
-    >
-        Out of Stock
-    </button>
+                <button
+                    type="button"
+                    class="add-to-cart-btn disabled"
+                    disabled
+                >
+                    Out of Stock
+                </button>
 
-<?php } ?>
+            <?php } ?>
             <br>
 
             <a href="books.php" class="back-btn">

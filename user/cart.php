@@ -8,24 +8,73 @@ if (!isset($_SESSION["user_id"])) {
 
 include("../config/db.php");
 
+require_once __DIR__ . "/cart_count.php";
+
 // Create cart if it does not exist
 if (!isset($_SESSION["cart"])) {
     $_SESSION["cart"] = [];
 }
 
+// CSRF token for cart forms
+if (empty($_SESSION["csrf_token"])) {
+    $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
+}
+
+// Only allow redirects back to local shopping pages
+function safe_return_url($value, $fallback = "books.php")
+{
+    if (!is_string($value) || $value === "") {
+        return $fallback;
+    }
+
+    $allowed_patterns = [
+        '/^books\.php(\?[A-Za-z0-9_%+=.&\-]*)?$/',
+        '/^book_details\.php\?id=\d+$/'
+    ];
+
+    foreach ($allowed_patterns as $pattern) {
+        if (preg_match($pattern, $value)) {
+            return $value;
+        }
+    }
+
+    return $fallback;
+}
+
 // Message for cart actions
 $cart_message = $_SESSION["cart_message"] ?? "";
-unset($_SESSION["cart_message"]);
+$cart_message_type = $_SESSION["cart_message_type"] ?? "success";
+unset($_SESSION["cart_message"], $_SESSION["cart_message_type"]);
 
-// ADD TO CART
-if (isset($_GET["action"]) && $_GET["action"] === "add") {
+// ADD TO CART (POST only, CSRF protected)
+if (
+    $_SERVER["REQUEST_METHOD"] === "POST" &&
+    ($_POST["action"] ?? "") === "add"
+) {
 
-    if (!isset($_GET["id"]) || !ctype_digit((string)$_GET["id"])) {
-        header("Location: books.php");
+    $return_to = safe_return_url($_POST["return_to"] ?? "");
+
+    $token = $_POST["csrf_token"] ?? "";
+
+    if (!hash_equals($_SESSION["csrf_token"], $token)) {
+
+        $_SESSION["cart_message"] = "Invalid request. Please try again.";
+        $_SESSION["cart_message_type"] = "error";
+
+        header("Location: " . $return_to, true, 303);
         exit();
     }
 
-    $book_id = (int)$_GET["id"];
+    $book_id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
+
+    if ($book_id === false || $book_id === null || $book_id <= 0) {
+
+        $_SESSION["cart_message"] = "Invalid book.";
+        $_SESSION["cart_message_type"] = "error";
+
+        header("Location: " . $return_to, true, 303);
+        exit();
+    }
 
     $stmt = $conn->prepare("
         SELECT id, title, author, price, stock, image
@@ -46,6 +95,7 @@ if (isset($_GET["action"]) && $_GET["action"] === "add") {
 
             $_SESSION["cart_message"] =
                 "Sorry, this book is currently out of stock.";
+            $_SESSION["cart_message_type"] = "error";
 
         } else {
 
@@ -57,6 +107,7 @@ if (isset($_GET["action"]) && $_GET["action"] === "add") {
 
                 $_SESSION["cart_message"] =
                     "You cannot add more than the available stock.";
+                $_SESSION["cart_message_type"] = "error";
 
             } else {
 
@@ -70,19 +121,32 @@ if (isset($_GET["action"]) && $_GET["action"] === "add") {
                     "quantity" => $current_quantity + 1
                 ];
 
-                $_SESSION["cart_message"] =
-                    "Book added to cart successfully.";
+                $_SESSION["cart_message"] = "\"" . $book["title"] .
+                    "\" was added to your cart.";
+                $_SESSION["cart_message_type"] = "success";
             }
         }
 
     } else {
 
         $_SESSION["cart_message"] = "Book not found.";
+        $_SESSION["cart_message_type"] = "error";
     }
 
     $stmt->close();
 
-    header("Location: cart.php");
+    header("Location: " . $return_to, true, 303);
+    exit();
+}
+
+// Old GET add links are no longer accepted
+if (isset($_GET["action"]) && $_GET["action"] === "add") {
+
+    $_SESSION["cart_message"] =
+        "Please use the \"Add to Cart\" button to add a book.";
+    $_SESSION["cart_message_type"] = "error";
+
+    header("Location: books.php");
     exit();
 }
 
@@ -138,6 +202,7 @@ if (isset($_GET["action"]) && $_GET["action"] === "increase") {
 
             $_SESSION["cart_message"] =
                 "This book is currently out of stock.";
+            $_SESSION["cart_message_type"] = "error";
 
         } else {
 
@@ -156,6 +221,7 @@ if (isset($_GET["action"]) && $_GET["action"] === "increase") {
 
                 $_SESSION["cart_message"] =
                     "Only " . $stock . " copies are available.";
+                $_SESSION["cart_message_type"] = "error";
             }
         }
 
@@ -310,7 +376,7 @@ foreach ($_SESSION["cart"] as $item) {
 
         <a href="books.php">Books</a>
 
-        <a href="cart.php" class="active">🛒 Cart</a>
+        <?php render_cart_link(true); ?>
 
         <a href="orders.php">My Orders</a>
 
@@ -337,7 +403,7 @@ foreach ($_SESSION["cart"] as $item) {
 
 <section class="cart-section">
 <?php if ($cart_message !== "") { ?>
-    <p class="cart-message">
+    <p class="cart-message <?php echo $cart_message_type === "error" ? "error" : "success"; ?>">
         <?php echo htmlspecialchars($cart_message); ?>
     </p>
 <?php } ?>

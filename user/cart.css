@@ -14,6 +14,9 @@ body {
 /* NAVBAR */
 
 .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     height: 70px;
     background: white;
 
@@ -500,8 +503,19 @@ footer {
     padding: 12px 15px;
     margin: 15px 0;
     border-radius: 6px;
-    background: #eff6ff;
-    color: #1d4ed8;
+    font-weight: 600;
+}
+
+.cart-message.success {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+}
+
+.cart-message.error {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
 }
 .quantity-disabled {
     display: inline-block;

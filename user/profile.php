@@ -8,6 +8,8 @@ if (!isset($_SESSION["user_id"])) {
 
 include("../config/db.php");
 
+require_once __DIR__ . "/cart_count.php";
+
 $user_id = $_SESSION["user_id"];
 
 $success = "";
@@ -158,9 +160,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             Books
         </a>
 
-        <a href="cart.php">
-            Cart
-        </a>
+        <?php render_cart_link(); ?>
 
         <a href="orders.php">
             My Orders

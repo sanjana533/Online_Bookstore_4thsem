@@ -8,6 +8,8 @@ if (!isset($_SESSION["user_id"])) {
 
 include("../config/db.php");
 
+require_once __DIR__ . "/cart_count.php";
+
 $user_email = $_SESSION["user_email"] ?? "";
 
 // Check order ID
@@ -463,7 +465,7 @@ $order_items = $item_stmt->get_result();
 
         <a href="books.php">Books</a>
 
-        <a href="cart.php">Cart</a>
+        <?php render_cart_link(); ?>
 
         <a href="orders.php" class="active">My Orders</a>
 
